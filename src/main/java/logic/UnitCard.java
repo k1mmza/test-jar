@@ -29,24 +29,46 @@ public class UnitCard {
     }
 
     public void setBloodCost(int bloodCost) {
-        if(bloodCost < 0) {
-            this.bloodCost = 0;
-        } else {
-            this.bloodCost = bloodCost;
-        }
+        this.bloodCost = Math.max(bloodCost, 0);
     }
 
     public void setPower(int power) {
-        this.power = power;
+        this.power = Math.max(power, 0);
     }
 
     public void setHealth(int health) {
-        this.health = health;
+        this.health = Math.max(health, 1);
     }
 
     public void setFlavorText(String flavorText) {
         this.flavorText = flavorText;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getBloodCost() {
+        return bloodCost;
+    }
+
+    public int getPower() {
+        return power;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public String getFlavorText() {
+        return flavorText;
+    }
+
+    public boolean equals(UnitCard other) {
+        if(this.name.equals(other.name)) {
+            return true;
+        }
+        return false;
+    }
 
 }
