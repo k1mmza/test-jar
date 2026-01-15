@@ -34,16 +34,16 @@ public class CardUtil {
     }
 
     public static ArrayList<UnitCard> getCardsFromFile(String filename){
+        ArrayList<UnitCard> cardsFromFile = new ArrayList<UnitCard>();
+        InputStream inputStream = CardUtil.class.getClassLoader().getResourceAsStream(filename);
+        if (inputStream == null) {
+            System.out.println("Cannot find file!");
+            return null;
+        }
+
+        Scanner myReader = new Scanner(inputStream);
+
         try {
-            ArrayList<UnitCard> cardsFromFile = new ArrayList<UnitCard>();
-            InputStream inputStream = CardUtil.class.getClassLoader().getResourceAsStream(filename);
-            if (inputStream == null) {
-                System.out.println("Cannot find file!");
-                return null;
-            }
-
-            Scanner myReader = new Scanner(inputStream);
-
             while (myReader.hasNextLine()) {
                 String line = myReader.nextLine();
                 ArrayList<String> keep = new ArrayList<>();
@@ -64,11 +64,13 @@ public class CardUtil {
                 UnitCard newCard = new UnitCard(cardName,bloodCost,power,health,flavorText);
                 cardsFromFile.add(newCard);
             }
+            myReader.close();
 
         } catch (NumberFormatException e) {
             System.out.println("File contains string with incorrect format!");
+            return null;
         }
-        return null;
+        return cardsFromFile;
     }
 
     public static void printCardList(ArrayList<UnitCard> cardList, boolean verbose) {
